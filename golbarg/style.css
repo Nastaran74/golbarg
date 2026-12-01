@@ -1,0 +1,18 @@
+/*
+Theme Name:        Golbarg
+Theme URI:         https://github.com/Nastaran74/golbarg
+Author:            Nastaran Azizi
+Author URI:        https://github.com/Nastaran74
+Description:       A soft, modern RTL WooCommerce theme for beauty and cosmetics shops. Built with Tailwind CSS, with a skin-type finder, color swatches, live cart count and customizer colors.
+Version:           1.0.0
+Requires at least: 6.4
+Tested up to:      6.8
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       golbarg
+Tags:              e-commerce, rtl-language-support, custom-colors, custom-logo, custom-menu, featured-images, translation-ready, two-columns
+WC requires at least: 8.0
+*/
+
+/* Styles are compiled from assets/src/css/main.css into assets/dist/main.css. */

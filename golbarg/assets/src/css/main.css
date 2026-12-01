@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* Scan every PHP template and the JS file for class names. */
+@source "../../../**/*.php";
+@source "../../js/**/*.js";
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Design tokens. --color-primary* can be overridden from the Customizer. */
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #fbf6f1;
+  --color-cream-deep: #f4eae1;
+  --color-powder: #f7e1e5;
+  --color-blush: #eec3ca;
+  --color-primary: #c77d8a;
+  --color-primary-deep: #9e5463;
+  --color-ink: #3b2a2f;
+  --color-muted: #8a7378;
+  --color-gold: #c9a27e;
+  --color-line: #ecdcd8;
+
+  --radius-blob: 2.5rem;
+  --shadow-soft: 0 18px 50px -20px rgb(158 84 99 / 0.35);
+  --shadow-card: 0 10px 30px -18px rgb(59 42 47 / 0.25);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+  }
+  @keyframes shimmer {
+    to { background-position: 200% center; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    font-feature-settings: "ss01";
+  }
+  ::selection { @apply bg-blush text-ink; }
+  a { @apply transition-colors; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-primary; }
+  input, select, textarea {
+    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15;
+  }
+  input[type="checkbox"], input[type="radio"] { @apply w-auto accent-primary; }
+  label { @apply text-sm text-ink; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-primary-deep active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/60 px-7 py-3.5 text-sm font-bold text-ink backdrop-blur transition hover:border-primary hover:text-primary-deep;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-powder px-3 py-1 text-xs font-semibold text-primary-deep;
+  }
+  .section-title { @apply text-2xl font-black tracking-tight text-ink sm:text-4xl; }
+  .section-kicker { @apply mb-2 text-sm font-semibold text-primary; }
+  .shimmer-text {
+    background: linear-gradient(90deg, var(--color-primary-deep), var(--color-gold), var(--color-primary-deep));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    @apply animate-shimmer;
+  }
+  .reveal { @apply translate-y-6 opacity-0 transition duration-700 ease-out; }
+  .reveal.is-visible { @apply translate-y-0 opacity-100; }
+
+  /* Rich text from the editor. */
+  .prose-golbarg { @apply leading-8 text-ink/90; }
+  .prose-golbarg h2 { @apply mt-10 mb-4 text-2xl font-black; }
+  .prose-golbarg h3 { @apply mt-8 mb-3 text-xl font-bold; }
+  .prose-golbarg p { @apply mb-5; }
+  .prose-golbarg a { @apply text-primary-deep underline decoration-blush underline-offset-4 hover:decoration-primary; }
+  .prose-golbarg ul { @apply mb-5 list-disc pr-6; }
+  .prose-golbarg ol { @apply mb-5 list-decimal pr-6; }
+  .prose-golbarg img { @apply my-6 rounded-3xl; }
+  .prose-golbarg blockquote { @apply my-6 rounded-3xl border-r-4 border-primary bg-powder/60 p-6 text-lg font-semibold; }
+}
+
+/* ---------- WooCommerce ---------- */
+@layer components {
+  .woocommerce-notices-wrapper:empty { @apply hidden; }
+  .woocommerce-message, .woocommerce-info, .woocommerce-error {
+    @apply mb-6 flex list-none flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white px-5 py-4 text-sm shadow-card;
+  }
+  .woocommerce-error { @apply border-primary/40 bg-powder; }
+  .woocommerce-message .button, .woocommerce-info .button { @apply order-last text-primary-deep underline; }
+
+  .woocommerce .price, .gb-price { @apply font-bold text-primary-deep; }
+  .woocommerce .price del, .gb-price del { @apply text-xs font-normal text-muted; }
+  .woocommerce .price ins, .gb-price ins { @apply no-underline; }
+
+  .woocommerce .button, .woocommerce button.button, .woocommerce a.button, .woocommerce input.button,
+  .woocommerce #respond input#submit, .woocommerce .checkout-button, .woocommerce #place_order {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-primary px-6 py-3 text-sm font-bold text-white transition hover:bg-primary-deep disabled:opacity-50;
+  }
+  .woocommerce .button.alt { @apply bg-ink hover:bg-primary-deep; }
+  .woocommerce a.added_to_cart { @apply mt-2 block text-center text-xs text-primary-deep underline; }
+
+  .star-rating { @apply relative inline-block h-4 w-20 overflow-hidden text-sm leading-none; font-family: sans-serif; }
+  .star-rating::before { content: "★★★★★"; @apply absolute inset-0 text-blush; }
+  .star-rating span { @apply absolute inset-y-0 right-0 overflow-hidden pt-4; }
+  .star-rating span::before { content: "★★★★★"; @apply absolute top-0 right-0 text-gold; }
+
+  .woocommerce-pagination ul { @apply mt-12 flex justify-center gap-2; }
+  .woocommerce-pagination .page-numbers li > * {
+    @apply grid h-11 w-11 place-items-center rounded-full bg-white text-sm font-semibold shadow-card;
+  }
+  .woocommerce-pagination .page-numbers .current { @apply bg-primary text-white; }
+
+  .woocommerce-ordering select { @apply w-auto rounded-full py-2 pl-10; }
+  .woocommerce-result-count { @apply text-sm text-muted; }
+
+  /* Single product */
+  .woocommerce-product-gallery { @apply relative overflow-hidden rounded-blob bg-white; }
+  .woocommerce-product-gallery__trigger { @apply absolute top-4 left-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-white/80 text-[0px]; }
+  .woocommerce-product-gallery__trigger::before { content: "⤢"; @apply text-lg text-ink; }
+  .flex-control-thumbs { @apply mt-3 grid grid-cols-5 gap-2 p-3; }
+  .flex-control-thumbs img { @apply cursor-pointer rounded-xl opacity-60 transition hover:opacity-100; }
+  .flex-control-thumbs img.flex-active { @apply opacity-100 ring-2 ring-primary; }
+
+  .product_title { @apply mb-3 text-3xl font-black leading-tight sm:text-4xl; }
+  .summary .price { @apply mb-5 block text-2xl; }
+  .woocommerce-product-details__short-description { @apply mb-6 leading-8 text-ink/80; }
+  form.cart { @apply mb-6 flex flex-wrap items-end gap-3; }
+  form.cart .quantity input { @apply w-24 rounded-full text-center; }
+  form.cart .single_add_to_cart_button { @apply flex-1 py-4 text-base; }
+  table.variations { @apply mb-2 w-full; }
+  table.variations th, table.variations td { @apply block pb-2 text-right; }
+  .reset_variations { @apply text-xs text-muted underline; }
+  .product_meta { @apply mt-6 flex flex-col gap-1 border-t border-line pt-6 text-sm text-muted; }
+  .product_meta a { @apply text-primary-deep; }
+
+  .woocommerce-tabs ul.tabs { @apply mb-6 flex flex-wrap gap-2 border-b border-line; }
+  .woocommerce-tabs ul.tabs li a { @apply block rounded-t-2xl px-5 py-3 text-sm font-semibold text-muted; }
+  .woocommerce-tabs ul.tabs li.active a { @apply bg-white text-primary-deep; }
+  .woocommerce-Tabs-panel { @apply rounded-3xl bg-white p-6 leading-8 shadow-card sm:p-10; }
+  .woocommerce-Tabs-panel h2 { @apply mb-4 text-xl font-black; }
+
+  .related > h2, .upsells > h2, .cross-sells > h2 { @apply mt-20 mb-8 text-2xl font-black tracking-tight text-ink sm:text-4xl; }
+
+  /* Cart / checkout */
+  .shop_table { @apply w-full overflow-hidden rounded-3xl bg-white text-sm shadow-card; }
+  .shop_table th, .shop_table td { @apply border-b border-line p-4 text-right align-middle; }
+  .shop_table img { @apply w-16 rounded-xl; }
+  .cart_totals, .woocommerce-checkout-review-order { @apply rounded-3xl bg-white p-6 shadow-card; }
+  .woocommerce form .form-row { @apply mb-4; }
+  .woocommerce form .form-row label { @apply mb-1.5 block font-semibold; }
+  .woocommerce-checkout #payment { @apply mt-6 rounded-3xl bg-cream-deep p-5; }
+  .woocommerce-checkout #payment ul.payment_methods { @apply mb-4 space-y-3; }
+  .select2-container .select2-selection--single { @apply h-12 rounded-2xl border-line; }
+
+  .woocommerce-MyAccount-navigation ul { @apply space-y-1 rounded-3xl bg-white p-3 shadow-card; }
+  .woocommerce-MyAccount-navigation a { @apply block rounded-2xl px-4 py-2.5 text-sm; }
+  .woocommerce-MyAccount-navigation .is-active a { @apply bg-powder font-bold text-primary-deep; }
+}
+
+/* ---------- Swatches ---------- */
+@layer components {
+  .gb-swatches { @apply flex flex-wrap gap-2.5; }
+  .gb-swatch {
+    @apply relative grid h-10 min-w-10 cursor-pointer place-items-center rounded-full border-2 border-white px-3 text-xs font-semibold shadow-card ring-1 ring-line transition hover:scale-110;
+  }
+  .gb-swatch[data-color] { @apply w-10 px-0 text-[0px]; }
+  .gb-swatch.is-selected { @apply ring-2 ring-primary; }
+  .gb-swatch.is-disabled { @apply cursor-not-allowed opacity-30; }
+  .gb-swatch[data-tip]:hover::after {
+    content: attr(data-tip);
+    @apply absolute -top-9 z-10 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs text-white;
+  }
+}
+
+/* ---------- Layout helpers for WooCommerce markup ---------- */
+@layer components {
+  ul.products { @apply grid list-none grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4; }
+  ul.products li.product .price { @apply mb-3 block px-1 text-sm; }
+  ul.products li.product .star-rating { @apply mx-1 mb-1 scale-90 origin-right; }
+  ul.products li.product .button { @apply py-2.5 text-xs; }
+
+  .single-product div.product { @apply grid items-start gap-10 lg:grid-cols-2 lg:gap-16; }
+  .single-product div.product > .woocommerce-tabs,
+  .single-product div.product > .related,
+  .single-product div.product > .upsells { @apply lg:col-span-2; }
+  .single-product div.product .summary { @apply lg:sticky lg:top-28; }
+
+  .gb-swatch-wrap select { @apply sr-only; }
+}
+
+/* ---------- Blog pagination & comments ---------- */
+@layer components {
+  .nav-links { @apply flex flex-wrap justify-center gap-2; }
+  .nav-links .page-numbers { @apply grid h-11 min-w-11 place-items-center rounded-full bg-white px-3 text-sm font-semibold shadow-card hover:text-primary-deep; }
+  .nav-links .page-numbers.current { @apply bg-primary text-white; }
+  .comment-body { @apply rounded-2xl bg-cream p-5 text-sm leading-7; }
+  .comment-author { @apply flex items-center gap-3 font-bold; }
+  .comment-author img { @apply rounded-full; }
+  .comment-metadata { @apply mb-2 text-xs text-muted; }
+  .children { @apply mt-4 space-y-4 pr-6; }
+  .comment-form p { @apply mb-4; }
+  .custom-logo { @apply h-12 w-auto; }
+}
+
+@layer components {
+  .woocommerce-variation-add-to-cart { @apply flex flex-wrap items-end gap-3; }
+  .woocommerce-variation-add-to-cart .single_add_to_cart_button { @apply flex-1 py-4 text-base; }
+  .single_variation .price { @apply mb-4 text-xl; }
+}

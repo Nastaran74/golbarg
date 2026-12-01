@@ -1,0 +1,16 @@
+{
+  "name": "golbarg",
+  "version": "1.0.0",
+  "description": "Golbarg WordPress theme",
+  "scripts": {
+    "build": "tailwindcss -i assets/src/css/main.css -o assets/dist/main.css --minify",
+    "watch": "tailwindcss -i assets/src/css/main.css -o assets/dist/main.css --watch"
+  },
+  "author": "Nastaran Azizi",
+  "license": "GPL-2.0-or-later",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}
